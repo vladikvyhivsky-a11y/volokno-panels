@@ -1,0 +1,106 @@
+@import "tailwindcss" source("../");
+
+@theme {
+  --color-linen: #f6f1e9;
+  --color-sand: #ebe3d6;
+  --color-clay: #d9cdbb;
+  --color-ink: #1e1a16;
+  --color-soft: #5f564c;
+  --color-bark: #7a5434;
+  --color-bark-dark: #5c3e25;
+  --color-moss: #4a5640;
+  --color-danger: #a3321f;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-linen);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-bark);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* поля вводу 16px — щоб iOS не збільшував сторінку */
+  input, select, textarea { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x { padding-inline: 2rem; }
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--color-ink); color: var(--color-linen); }
+  .btn-primary:hover { background: var(--color-bark-dark); }
+  .btn-primary:disabled { opacity: 0.6; cursor: progress; }
+  .btn-ghost { border: 1.5px solid var(--color-ink); color: var(--color-ink); }
+  .btn-ghost:hover { background: var(--color-ink); color: var(--color-linen); }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+  }
+  .field-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.375rem; }
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    border: 1.5px solid var(--color-clay);
+    background: #fffdf9;
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field:focus { outline: none; border-color: var(--color-bark); box-shadow: 0 0 0 3px rgb(122 84 52 / 0.18); }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .field-error { color: var(--color-danger); font-size: 0.875rem; margin-top: 0.375rem; }
+  .prose-wood p + p { margin-top: 1rem; }
+}
